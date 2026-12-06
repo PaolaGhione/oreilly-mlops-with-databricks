@@ -8,7 +8,8 @@ set_mlflow_tracking_uri()
 mlflow.get_tracking_uri()
 
 # COMMAND ----------
-experiment = mlflow.set_experiment(experiment_name="/Shared/demo")
+exp_name = "/Shared/demo_mlops_tracking"
+experiment = mlflow.set_experiment(experiment_name=exp_name)
 mlflow.set_experiment_tags(
     {"repository_name": "PaolaGhione/oreilly-mlops-with-databricks"}
 )
