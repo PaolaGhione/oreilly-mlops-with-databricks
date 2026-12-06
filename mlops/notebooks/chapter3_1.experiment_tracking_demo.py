@@ -71,7 +71,7 @@ runs = mlflow.search_runs(
     filter_string="status='FINISHED' AND "
     f"start_time>{time_hour_ago} AND "
     "run_name LIKE '%demo-run%' AND "
-    "metrics.metric3>0",
+    "metrics.metric1>0",
 )
 
 # COMMAND ----------
