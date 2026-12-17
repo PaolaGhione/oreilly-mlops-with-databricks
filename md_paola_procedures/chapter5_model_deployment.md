@@ -47,8 +47,6 @@ The CI also needs `--config` to point pre-commit to its configuration file.
 
 46 test functions, all unit tests, some with `pytest-mock`. From the `mlops` folder: `uv run pytest`.
 
-Run locally on 17 December 2026 (Windows, Python 3.12.8): 47 of 47 passed (one function is parametrized over two cases), with 5 non-blocking warnings.
-
 | File | Tests |
 |---|---|
 | `test_common.py` | 8 |
@@ -63,6 +61,23 @@ Run locally on 17 December 2026 (Windows, Python 3.12.8): 47 of 47 passed (one f
 
 - No integration test runs in CI and no task writes a commit status back to GitHub.
 - `resources/testing.yml` defines jobs that run the notebooks, to be started by hand.
+
+Run locally on 17 December 2026, in PowerShell, from the `mlops` folder:
+
+```powershell
+uv run pytest -v -o addopts=""
+```
+
+`-v` lists each test; `-o addopts=""` clears the options in `pyproject.toml`, including `--no-summary`, which would hide error details.
+
+| Item | Result |
+|---|---|
+| Tests | 47 of 47 passed (46 functions, one parametrized over two cases) |
+| Time | 9.81 s |
+| Warnings | 5, non-blocking (pydantic `schema` field name, MLflow type hint, sklearn feature names) |
+| Environment | Windows, Python 3.12.8, pytest 8.4.2 |
+
+The tests use mocks: they do not show that the code works on Databricks.
 
 ## 4. Limits on Databricks Free Edition
 
