@@ -1,6 +1,6 @@
 # Chapter 5 - Machine Learning Model Deployment: notes from reading the code
 
-Study notes by Paola Ghione, prepared with the support of Claude on 16 and 17 December 2026, for the book "MLOps with Databricks: Machine Learning and GenAI Applications End to End" by Maria Vechtomova. The chapter has no notebooks, so **this is not a procedure**: the files were read, nothing was deployed and no test was run. Code checked at commit `11ea435`.
+Study notes by Paola Ghione, prepared with the support of Claude on 16 and 17 December 2026, for the book "MLOps with Databricks: Machine Learning and GenAI Applications End to End" by Maria Vechtomova. The chapter has no notebooks, so **this is not a procedure**: the files were read and nothing was deployed. The unit tests were run afterwards, on 17 December 2026. Code checked at commit `11ea435`.
 
 ## 1. The ML pipeline (`mlops/resources/ml_pipeline.yml`)
 
@@ -46,6 +46,8 @@ The CI also needs `--config` to point pre-commit to its configuration file.
 ## 3. Tests (`mlops/tests`)
 
 46 test functions, all unit tests, some with `pytest-mock`. From the `mlops` folder: `uv run pytest`.
+
+Run locally on 17 December 2026 (Windows, Python 3.12.8): 47 of 47 passed (one function is parametrized over two cases), with 5 non-blocking warnings.
 
 | File | Tests |
 |---|---|
